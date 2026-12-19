@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELA · Conversational AI that understands</title>
+<meta name="claude:search" content="A dark, glowing landing page for a fictional AI customer-service assistant. It has a living 3D orb, animated feature cards, and a working chat demo where visitors can check a balance, buy a data bundle or book a demo, with an optional view of the intent and confidence behind each reply.">
+<meta name="description" content="VELA builds AI chat assistants that understand intent, speak every language and hand off to humans. Try the live demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.4' stop-color='%2389f7ff'/%3E%3Cstop offset='1' stop-color='%237b5cff'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="orb" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cursor-light" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#top"><span class="logo-dot"></span>VELA</a>
+  <nav>
+    <a href="#features">Platform</a>
+    <a href="#flow">How it works</a>
+    <a href="#demo">Live demo</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn btn-glow sm" href="#demo">Talk to Vela</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero-copy reveal">
+      <p class="pill"><span class="live"></span> Live demo inside · runs in your browser</p>
+      <h1>Your customers,<br><span class="grad">truly understood.</span></h1>
+      <p class="lede">VELA builds AI assistants that grasp intent, remember context and resolve requests across every channel, and hand off to your team the moment a human touch is needed.</p>
+      <div class="cta-row">
+        <a class="btn btn-glow" href="#demo">Try the live demo</a>
+        <a class="btn btn-line" href="#flow">See how it works</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt data-count="83">0</dt><dd>% of chats resolved without an agent</dd></div>
+        <div><dt data-count="300" data-suffix="ms">0</dt><dd>average response time</dd></div>
+        <div><dt data-count="42">0</dt><dd>languages understood</dd></div>
+      </dl>
+    </div>
+    <div class="hero-orb-space" aria-hidden="true">
+      <div class="float-chip c1"><b>intent</b> check_balance <em>0.97</em></div>
+      <div class="float-chip c2">“Salaam! Mera bill kitna hai?”</div>
+      <div class="float-chip c3"><span class="tick">✓</span> Ticket #4821 resolved</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-label="Channels">
+    <div class="track">
+      <span>WhatsApp</span><span>Web chat</span><span>Messenger</span><span>Instagram</span><span>SMS</span><span>Voice</span><span>Microsoft Teams</span><span>Slack</span><span>Telegram</span><span>Email</span>
+      <span>WhatsApp</span><span>Web chat</span><span>Messenger</span><span>Instagram</span><span>SMS</span><span>Voice</span><span>Microsoft Teams</span><span>Slack</span><span>Telegram</span><span>Email</span>
+    </div>
+  </section>
+
+  <!-- BENTO -->
+  <section id="features" class="section">
+    <div class="head reveal">
+      <p class="eyebrow">The platform</p>
+      <h2>Not a chatbot.<br><span class="grad">A colleague.</span></h2>
+    </div>
+    <div class="bento">
+      <article class="card wide reveal tilt">
+        <h3>Understands what people mean</h3>
+        <p>Every message is classified into an intent with a confidence score, and key details are pulled out automatically.</p>
+        <div class="nlu-demo">
+          <div class="msg">“I want 10GB for the weekend”</div>
+          <div class="bars">
+            <div class="bar"><span>buy_bundle</span><i style="--w:94%"></i><em>0.94</em></div>
+            <div class="bar"><span>check_balance</span><i style="--w:4%"></i><em>0.04</em></div>
+            <div class="bar"><span>human_handoff</span><i style="--w:2%"></i><em>0.02</em></div>
+          </div>
+          <div class="ents"><span>size: <b>10GB</b></span><span>period: <b>weekend</b></span></div>
+        </div>
+      </article>
+      <article class="card reveal tilt">
+        <h3>Speaks their language</h3>
+        <p>42 languages, including Roman Urdu and mixed-language chats.</p>
+        <div class="hello" aria-live="off"><span id="hello">Hello</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <h3>Knows when to hand off</h3>
+        <p>Frustration or complex cases go to a human, with the full conversation attached.</p>
+        <div class="handoff"><span class="av bot">V</span><span class="arrow"></span><span class="av human">A</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <h3>Connects to everything</h3>
+        <p>CRMs, billing, payments, booking. Real actions, not just answers.</p>
+        <div class="orbit"><b>VELA</b><i>CRM</i><i>Stripe</i><i>Billing</i><i>Calendar</i><i>Zendesk</i><i>API</i></div>
+      </article>
+      <article class="card wide reveal tilt">
+        <h3>Gets smarter every week</h3>
+        <p>Conversations are reviewed, new examples are added and the model is retrained, so resolution rates keep climbing.</p>
+        <svg class="spark" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#5ef2ff"/></linearGradient>
+          <linearGradient id="sf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5ef2ff" stop-opacity=".35"/><stop offset="1" stop-color="#5ef2ff" stop-opacity="0"/></linearGradient></defs>
+          <path class="area" d="M0,95 C40,90 60,84 90,78 S150,70 180,58 S240,52 270,40 S330,30 360,20 L400,14 L400,110 L0,110 Z" fill="url(#sf)"/>
+          <path class="line" d="M0,95 C40,90 60,84 90,78 S150,70 180,58 S240,52 270,40 S330,30 360,20 L400,14" fill="none" stroke="url(#sg)" stroke-width="3"/>
+        </svg>
+        <div class="spark-labels"><span>Week 1 · 41%</span><span>Week 12 · 83%</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow" class="section">
+    <div class="head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>From message to resolution<br><span class="grad">in 300 milliseconds.</span></h2>
+    </div>
+    <div class="flow reveal">
+      <svg viewBox="0 0 1000 180" class="flow-lines" aria-hidden="true" preserveAspectRatio="none">
+        <path id="fl" d="M100,90 L900,90" />
+      </svg>
+      <div class="nodes">
+        <div class="node"><span>01</span><b>Message</b><p>From any channel</p></div>
+        <div class="node"><span>02</span><b>Understand</b><p>Intent and details</p></div>
+        <div class="node"><span>03</span><b>Decide</b><p>Next best action</p></div>
+        <div class="node"><span>04</span><b>Act</b><p>Calls your systems</p></div>
+        <div class="node"><span>05</span><b>Reply</b><p>Human-like answer</p></div>
+      </div>
+      <div class="pulses" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo" class="section demo">
+    <div class="head reveal">
+      <p class="eyebrow">Live demo</p>
+      <h2>Go on.<br><span class="grad">Say something.</span></h2>
+      <p class="sub">Ask about pricing, check a phone balance, buy a data bundle, book a demo or ask for a human. Turn on <b>NLU view</b> to see what the assistant understands.</p>
+    </div>
+    <div class="chat reveal" id="chat">
+      <div class="chat-head">
+        <div class="who"><span class="avatar"><i></i></span><div><b>Vela</b><small id="status">Online · replies instantly</small></div></div>
+        <label class="toggle"><input type="checkbox" id="nluToggle"><span></span>NLU view</label>
+      </div>
+      <div class="chat-body" id="chatBody" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <form class="chat-input" id="chatForm" autocomplete="off">
+        <input id="chatText" type="text" placeholder="Type a message…" aria-label="Message">
+        <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section">
+    <div class="head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>Start small.<br><span class="grad">Scale to millions.</span></h2>
+    </div>
+    <div class="plans">
+      <article class="plan reveal tilt">
+        <h3>Starter</h3><p class="price">$49<small>/month</small></p>
+        <ul><li>1 channel (web chat)</li><li>2,000 conversations</li><li>Ready-made FAQ intents</li><li>Email support</li></ul>
+        <a class="btn btn-line" href="#demo">Start free trial</a>
+      </article>
+      <article class="plan featured reveal tilt">
+        <span class="badge">Most popular</span>
+        <h3>Growth</h3><p class="price">$199<small>/month</small></p>
+        <ul><li>All channels incl. WhatsApp</li><li>20,000 conversations</li><li>Custom intents and actions</li><li>Human handoff and analytics</li></ul>
+        <a class="btn btn-glow" href="#demo">Start free trial</a>
+      </article>
+      <article class="plan reveal tilt">
+        <h3>Enterprise</h3><p class="price">Custom</p>
+        <ul><li>Unlimited conversations</li><li>On-premise or private cloud</li><li>CRM and billing integrations</li><li>Dedicated success team</li></ul>
+        <a class="btn btn-line" href="#demo">Talk to sales</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="final reveal">
+    <h2>Ready to meet your<br><span class="grad">best support agent?</span></h2>
+    <a class="btn btn-glow lg" href="#demo">Talk to Vela now</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="logo"><span class="logo-dot"></span>VELA</span>
+  <span>Concept showcase · Brand and figures are fictional · Demo assistant runs entirely in your browser</span>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
